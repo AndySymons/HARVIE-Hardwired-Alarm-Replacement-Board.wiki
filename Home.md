@@ -4,8 +4,7 @@
 
 This project was for a family member, whom I shall call 'the client', who does not live close to me, so opportunities to survey, measure etc. were limited compared with doing a project in my own home. The challenge was to re-use the existing hardwired alarm sensors, but connect them to Home Assistant, where they will be integrated into Alarmo, along with a number of wireless sensors. 
 
-I came up with three different designs, mostly viable but with various drawbacks.  
-
+I came up with three different designs, mostly viable but with various pros and cons. _If you want a quick read go straight to option 3B, but if you want to know how I arrived there, read them all!_    
 
 # Requirement
 
@@ -49,20 +48,20 @@ The ultimate objective was to replace the PCB in the Scantronic control box with
 * Ability to reprogram, should communication be lost, by a simple USB connection from a computer running ESPHome Dashboard and a processor flasher   
 
 It does not include:  
-* The internal loudspeaker. The box is in the loft and it cannot be heard anyway. It would be possible to add an audio amp to an analogue output, but does not seem worth the effort. New wireless audio alarms can be easily added via Home Assistant. 
-* The alarm box lid anti-tamper switch. The original system has a microswitch on the board with a proprietary coiled spring pressing against the lid. It cannot be bought off the shelf. It would be easy enough to unsolder the original and re-use it, or attach a microswitch with a roller lever elsewhere,  but I did not see the point because the box is in the loft, so it would be hard to reach it without triggering several of the other sensors, and anyway the critical power connection is now outside the box. 
-* The existing keypad. One would have to crack the proprietary serial data encoding to re-use this. It is theoretically possible, but the client had not great interest in re-using this keypad, so it was not attempted.   
-* The communicator option. None was not present in the existing installation anyway, and notifications to mobile phones can be easily set up with Alarmo. Like the keypad option, one would have to crack the proprietary parallel data encoding to re-use this. It is theoretically possible, but the client had no interest at all in alerts via the landline, so it was not attempted.    
+* The internal loudspeaker. The box is in the loft and it cannot be heard anyway. It would be possible to add an audio amp to an analogue output, but does not seem worth the effort because new wireless audio alarms can be easily added via Home Assistant. 
+* The alarm box lid anti-tamper switch. The original system has a microswitch on the board with a proprietary coiled spring pressing against the lid. It cannot be bought off the shelf. It would be easy enough to unsolder the original and re-use it, or attach a microswitch with a roller lever elsewhere,  but I did not see the need in this case because the box is in the loft, so it would be hard to reach it without triggering several of the other sensors. 
+* The existing keypad. To include it would mean having to crack the proprietary serial data protocal to re-use this. It is theoretically possible, but the client had no great interest in re-using this keypad, so it was not attempted. With Alarmo one can use a mobile phone running Home Assistant and/or a Zigbee keypad such as Develco.    
+* The 'communicator' option. None was not present in the existing installation anyway, and notifications to mobile phones can be easily set up with Alarmo. Like the keypad option, one would have to crack the proprietary parallel data protocol to re-use this. It is theoretically possible, but the client had no interest at all in alerts via the landline, so it was not attempted.    
 
 # Solutions
 
-I came up with three different Solutions (and a few variants), which I will detail on other pages soon.... 
+I came up with three different Solutions (and a few variants), which I will detail on other pages soon. Here is a short overview: 
 
 ## Solution 1
 * DevkitC v4 processor board (based on ESP32D) 
 * AZ-Delivery W5500 ethernet module 
 * Relays for the outputs 
-
+* Power from a 12V source (with external UPS) and an onboard DC-DC converter to provide 5v to the above boards. The processor and Ethernet module each have their own 5v to 3v3 conversion. The relay is 5V powered with low-trigger inputs.  
 
 Drawbacks: 
 1. Due to the shortage of 'free' GPIO pins (not used as strapping pins or startup PWM output) it would not be possible to reprogram the processor from scratch by connecting to the USB with all the alarm circuits connected, because they pull to ground. Given the poor accessibility of the location in this case, that is a biggie! 
@@ -76,22 +75,24 @@ Drawbacks:
 * Battery backup charging and switchover on power fail -- see further 'power supply options' below 
 * Sensor for battery level (third processor pin used for ADC) 
 * Sensor to indicate when the system is running on the backup battery
-* On-board FTDI board, because the WT32-ETH01 does not provide it. This is optional as it is only needed for reprogramming if communication via the network is lost for some reason, and it would be possible to connect using headers, but that is inconvenient in the locatin of this system and not an expensive addition.   
+* On-board FTDI board, because the WT32-ETH01 does not provide it. This is optional as it is only needed for reprogramming if communication via the network is lost for some reason, and it would be possible to connect using headers, but that is inconvenient in the locatin of this system and not an expensive addition.
 
-This solution makes for a rather crowded (but viable) board layout, even using the maximum size available but is viable and works well via Ethernet (or WiFi when not in the metal box).  
+Power comes from the existing 19VAC transformer. 
+
+This solution makes for a rather crowded (but viable) board layout, even using the maximum size available, but is viable and works well via Ethernet. It can use WiFi when not in the metal box.  
 
 ## Solution 3A
 * S2 Mini board with ESP32-S2 processor 
 * USR-E1 W5500 Ethernet module   
-* Battery backup charging, switchover and sensing as Solution 2 -- see further 'power supply options' below 
+* Battery backup charging, switchover and sensing as Solution 2 -- see further the 'power supply options' below 
 
 Advantages: 
-1. Less crowded design than Solution 2. I love the ESP32-S2 because it  
+1. Less crowded design than Solution 2. I love the ESP32-S2 because it has plenty of 'clean' GPIO pins (unaffected by strapping etc) -- so no I/O expander is needed. It has an onboard USB connector for flashing -- so no separate FTDI board is needed, it has as small footprint (35 x 26 mm), and it is cheap! 
 
 Drawbacks:
-1. The same problem with the W5500 Ethernet option on ESPHome occurred as in Solution 1. If this is fixed one day then this again becomes a viable option, but for now only works with WiFi  
-1. The ESP32-S2 has double headers, making the prototype board a little more difficult to construct. My solution is to use matrix board and stand the board off on a double header socket so that wiring to the 'inside' pins can be soldered with the board out of the way, and pass under the board when it is re-inserted.
-1. At the time of writing, ESP32-S2 for some unknown reason cannot be flashed with the ESPHome Web flasher. The solution is to use the Adafruit ESPTool for the first flash after downloading the bin file from ESPHome Web Step 1. After the fist flash the S2 can be reprogrammed over WiFi or Ethernet (as applicable) using the ESPHome Dashboard as usual. 
+1. The same problem with the W5500 Ethernet option on ESPHome occurred as in Solution 1. If this is fixed one day then this again becomes a viable option, but for now only works with WiFi.
+1. To achieve the small footprint, the ESP32-S2 uses double headers, making the prototype board a little more difficult to construct. My solution is to use matrix board and stand the board off on a double header socket, so the wiring to the 'inside' pins can be soldered with the board out of the way, and pass under the board when it is re-inserted.
+1. At the time of writing, ESP32-S2 for some unknown reason cannot be flashed with the ESPHome Web flasher. The solution is to use the Adafruit ESPTool for the first flash after downloading the bin file from ESPHome Web Step 1. A small but annoying inconvenience! After the first flash the S2 can be reprogrammed over WiFi or Ethernet using the ESPHome Dashboard as usual. 
 
 ## Solution 3B
 This is the same as solution 3A, except that is uses the 
