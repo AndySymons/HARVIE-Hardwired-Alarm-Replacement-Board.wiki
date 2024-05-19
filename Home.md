@@ -37,23 +37,60 @@ The only 'problem' is that the original alarm has a metal box, so WiFi would not
 
 # Design objectives
 
-The ultimate objective was to replace the PCB in the Scantronic control box with one that fits in the same position with the same connection locations as the oroginal. It should reproduce as many of the functions of the original as were actually in use. This includes  
+The ultimate objective was to replace the PCB in the Scantronic control box with one that fits in the same position with the same connection locations as the original. It should reproduce as many of the functions of the original as were actually in use. This includes  
 * All eight CCL zone circuits (they all seem to be used even though the installer’s notes only list six). 
 * The ‘global AT’ anti-tamper loop for the sensors 
 * The ‘tamper return’ (TR) for the sounder 
 * Two of the three original outputs (actually only one was in use, with two wires -- probably the strobe and siren together, so now I can separate them). 
 * The original radio receiver for a wireless sensor. It is an independent box next to the main box, and it presents to the main box simply as a CCL zone, so why not keep it?
 * The existing lead-acid battery backup and internal transformer, with automatic switchover, and sensors showing the battery level and whether it is running on the backup   
+* Connection by Ethernet preferred, with WiFi as an option 
+* Ability to reprogram, should communication be lost, by a simple USB connection from a computer running ESPHome Dashboard and a processor flasher   
 
-It doe not include:  
+It does not include:  
 * The internal loudspeaker. The box is in the loft and it cannot be heard anyway. It would be possible to add an audio amp to an analogue output, but does not seem worth the effort. New wireless audio alarms can be easily added via Home Assistant. 
 * The alarm box lid anti-tamper switch. The original system has a microswitch on the board with a proprietary coiled spring pressing against the lid. It cannot be bought off the shelf. It would be easy enough to unsolder the original and re-use it, or attach a microswitch with a roller lever elsewhere,  but I did not see the point because the box is in the loft, so it would be hard to reach it without triggering several of the other sensors, and anyway the critical power connection is now outside the box. 
 * The existing keypad. One would have to crack the proprietary serial data encoding to re-use this. It is theoretically possible, but the client had not great interest in re-using this keypad, so it was not attempted.   
 * The communicator option. None was not present in the existing installation anyway, and notifications to mobile phones can be easily set up with Alarmo. Like the keypad option, one would have to crack the proprietary parallel data encoding to re-use this. It is theoretically possible, but the client had no interest at all in alerts via the landline, so it was not attempted.    
 
+# Solutions
 
+I came up with three different Solutions (and a few variants), which I will detail on other pages soon.... 
 
-# Power system
+### Solution 1
+* DevkitC v4 processor board (based on ESP32D) 
+* AZ-Delivery W5500 ethernet module 
+* Relays for the outputs 
+* Did not include management of the battery backup (too few GPIO pins)
+
+Drawbacks: 
+1. Due to the shortage of 'free' GPIO pins (not used as strapping pins or startup PWM output) it would not be possible to reprogram the processor from scratch by connecting to the USB with all the alarm circuits connected, because they pull to ground. Given the poor accessibility of the location in this case, that is a biggie! 
+1. I could not get the W5500 Ethernet option working with ESPHome. I raised it as an issue with the ESPHome people but have not had a response, far less a fix, to date.    
+ 
+### Solution 2 
+* WT32-ETH01 board with ESP32-WROOM processor and onboard LAN7820 Ethernet module 
+* MCP23017 16-bit I/O Expander (Multiplexer) -- used for all digital input and outputs because the WT32-ETH01 only provides three usable GPIO pins. 
+* Battery backup charging and switchover on power fail -- see further 'power supply options' below 
+* Sensor for battery level (third processor pin used for ADC) 
+* Sensor to indicate when the system is running on the backup battery
+* On-board FTDI board, because the WT32-ETH01 does not provide it. This is optional as it is only needed for reprogramming if communication via the network is lost for some reason, and it would be possible to connect using headers, but that is inconvenient in the locatin of this system and not an expensive addition.   
+
+This solution makes for a rather crowded (but viable) board layout, even using the maximum size available but is viable and works well via Ethernet (or WiFi when not in the metal box).  
+
+### Solution 3A 
+* S2 Mini board with ESP32-S2 processor 
+* USR-E1 W5500 Ethernet module   
+* Battery backup charging, switchover and sensing as Solution 2 -- see further 'power supply options' below 
+
+Advantages: 
+1. Less crowded design than Solution 2. I love the ESP32-S2 because it  
+
+Drawbacks:
+1. The same problem with the W5500 Ethernet option on ESPHome occurred as in Solution 1. If this is fixed one day then this again becomes a viable option, but for now only works with WiFi  
+1. The ESP32-S2 has double headers, making the prototype board a little more difficult to construct. My solution is to use matrix board and stand the board off on a double header socket so that wiring to the 'inside' pins can be soldered with the board out of the way, and pass under the board when it is re-inserted.
+1. At the time of writing, ESP32-S2 for some unknown reason cannot be flashed with the ESPHome Web flasher. The solution is to use the Adafruit ESPTool for the first flash after downloading the bin file from ESPHome Web Step 1. After the fist flash the S2 can be reprogrammed over WiFi or Ethernet (as applicable) using the ESPHome Dashboard as usual. 
+
+# Power supply options
 
 The current system uses a 21V AC transformer input and a 12V lead-acid battery, presumably with a circuit to charge the battery and to use it if the mains goes off. However, the battery is probably due for replacement anyway and I would need to build my own charging circuit. Lithium ion-based uninterruptible power supplies are smaller, cheaper, more reliable, longer-lasting and can be bought off the shelf. So I did that, and put in a higher rating that then original <numbers>. Mine is in the loft, so disconnecting it is not a concern because it would be hard to reach it without triggering several of the other alarms. If you are putting one in a more accessible location you might want to consider putting it in a box with an anti-tamper switch, and connect it to a spare input on the ESP32. 
 
