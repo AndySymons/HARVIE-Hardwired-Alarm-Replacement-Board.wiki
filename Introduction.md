@@ -1,5 +1,3 @@
-# Introduction
-
 *** Work in progress ***
 
 This project was for a family member, whom I shall call 'the client', who does not live close to me, so opportunities to survey, measure etc. were limited compared with doing a project in my own home. The challenge was to re-use the existing hardwired alarm sensors, but connect them to Home Assistant, where they will be integrated into Alarmo, along with a number of wireless sensors. 
