@@ -57,17 +57,19 @@ It does not include:
 
 I came up with three different Solutions (and a few variants), which I will detail on other pages soon.... 
 
-### Solution 1
+## Solution 1
 * DevkitC v4 processor board (based on ESP32D) 
 * AZ-Delivery W5500 ethernet module 
 * Relays for the outputs 
-* Did not include management of the battery backup (too few GPIO pins)
+
 
 Drawbacks: 
 1. Due to the shortage of 'free' GPIO pins (not used as strapping pins or startup PWM output) it would not be possible to reprogram the processor from scratch by connecting to the USB with all the alarm circuits connected, because they pull to ground. Given the poor accessibility of the location in this case, that is a biggie! 
 1. I could not get the W5500 Ethernet option working with ESPHome. I raised it as an issue with the ESPHome people but have not had a response, far less a fix, to date.    
+1. It is not possible to include management of the battery backup because too few GPIO pins). 
+
  
-### Solution 2 
+## Solution 2 
 * WT32-ETH01 board with ESP32-WROOM processor and onboard LAN7820 Ethernet module 
 * MCP23017 16-bit I/O Expander (Multiplexer) -- used for all digital input and outputs because the WT32-ETH01 only provides three usable GPIO pins. 
 * Battery backup charging and switchover on power fail -- see further 'power supply options' below 
@@ -77,7 +79,7 @@ Drawbacks:
 
 This solution makes for a rather crowded (but viable) board layout, even using the maximum size available but is viable and works well via Ethernet (or WiFi when not in the metal box).  
 
-### Solution 3A 
+## Solution 3A
 * S2 Mini board with ESP32-S2 processor 
 * USR-E1 W5500 Ethernet module   
 * Battery backup charging, switchover and sensing as Solution 2 -- see further 'power supply options' below 
@@ -90,9 +92,21 @@ Drawbacks:
 1. The ESP32-S2 has double headers, making the prototype board a little more difficult to construct. My solution is to use matrix board and stand the board off on a double header socket so that wiring to the 'inside' pins can be soldered with the board out of the way, and pass under the board when it is re-inserted.
 1. At the time of writing, ESP32-S2 for some unknown reason cannot be flashed with the ESPHome Web flasher. The solution is to use the Adafruit ESPTool for the first flash after downloading the bin file from ESPHome Web Step 1. After the fist flash the S2 can be reprogrammed over WiFi or Ethernet (as applicable) using the ESPHome Dashboard as usual. 
 
+## Solution 3B
+This is the same as solution 3A, except that is uses the 
+* Youmile LAN8720 Ethernet module
+... instead of the USR-E1 W5500. That board is a little bigger, but has the advantage that it works with ESPHome! 
+
 # Power supply options
 
-The current system uses a 21V AC transformer input and a 12V lead-acid battery, presumably with a circuit to charge the battery and to use it if the mains goes off. However, the battery is probably due for replacement anyway and I would need to build my own charging circuit. Lithium ion-based uninterruptible power supplies are smaller, cheaper, more reliable, longer-lasting and can be bought off the shelf. So I did that, and put in a higher rating that then original <numbers>. Mine is in the loft, so disconnecting it is not a concern because it would be hard to reach it without triggering several of the other alarms. If you are putting one in a more accessible location you might want to consider putting it in a box with an anti-tamper switch, and connect it to a spare input on the ESP32. 
+The current system uses a 21V AC transformer input and a 12V lead-acid battery, presumably with a circuit to charge the battery and to use it if the mains goes off. 
 
+There are two power supply options, which can be combined with Solutions 2 or 3 above. They all start with a 12V supply, but Solution 1 has no spare pins for the additional sensors.    
+1. Re-use the existing 19V transformer and battery backup 
+2. Replace the existing system with a modern Lithium battery UPS.   
 
+Lithium ion-based uninterruptible power supplies are smaller, cheaper, and allegedly more reliable and longer-lasting than lead-acid systems. They are readily available with ratings around 1-2Ah, which is enough to run the system for a few hours. If that is enough, then that is an easy option. However, there would be no battery level or battery mode indicators in Home Assistant. 
 
+Larger UPSa and battery backup systems still use lead-acid gel batteries. Scantronic recommends a 7Ah battery (pretty much the industry norm), to keep the system running for at least 48 hours. This solution will have its own page shortly!  
+
+ 
