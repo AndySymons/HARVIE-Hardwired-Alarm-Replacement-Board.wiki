@@ -4,18 +4,22 @@ This project was for a family member, whom I shall call 'the client', who does n
 
 I came up with three different designs, mostly viable but with various pros and cons. _If you want a quick read go straight to option 3B, but if you want to know how I arrived there, read them all!_    
 
-# Requirement
+# The existing system
 
 The home was already fitted with a Scantronic 9651 alarm system that the previous owner of the house had installed. It is evidently some years old, but still operational. An undated installer's note details six connected zones, but inspection revealed that all 8 are connected.  
 
-It comprises a Scantronic 9651EN-41 control box, a Scantronic AE-2 76R radio receiver (for 868.6625 MHz wireless sensors), and one Scantronic 9941 LCD keypad (that is the one without the tag proximity reader) and a combined strobe and siren unit on the front of the house whose (make and model unknown at the time of writing). No optional Scantronic 'communicator' (a box for making notifications via a landline) is present.   
+It comprises 
+* A Scantronic 9651EN-41 control box
+* A Scantronic AE-2 76R radio receiver (for 868.6625 MHz wireless sensors)
+* One Scantronic 9941 LCD keypad (that is the one without the tag proximity reader)
+* A combined strobe and siren unit on the front of the house whose (make and model unknown at the time of writing). 
+No optional Scantronic 'communicator' (a box for making notifications via a landline) is present.   
 
 ![Fig 1](https://github.com/AndySymons/Scantronic-9651-Hardwired-Alarm-Replacement-Board/assets/14819812/4c3e1e1a-600e-4811-9e33-479538579b60)
 
-
 The requirement was to use the existing sensors, anti-tamper circuits and alarm sounder (siren plus strobe) but interface them with Home Assistant to make it easier to program and to expand the alarm system with further wireless door, window and motion sensors, including those from surveillance cameras where applicable. 
 
-# Alternatives
+# Alternatives considered
 
 I considered the [Konnected Alarm Panel Pro 12-Zone Conversion Kit](https://konnected.io/products/konnected-alarm-panel-pro-12-zone-kit). It has a similar function and is integrated into Home Assistant using ESPHome. I have not tried one, but 
 1. The sales description focuses on working in parallel with the existing system, basically just monitoring it, whereas my client wanted to fully integrate is into Home Assistant   
@@ -35,31 +39,35 @@ The only 'problem' is that the original alarm has a metal box, so WiFi would not
 
 # Design objectives
 
-The ultimate objective was to replace the PCB in the Scantronic control box with one that fits in the same position with the same connection locations as the original. It should reproduce as many of the functions of the original as were actually in use. This includes  
+The overall objective was to replace the PCB in the Scantronic control box with one that fits in the same position with the same connection locations as the original. It should reproduce as many of the functions of the original as were actually in use. 
+These include:   
 * **All eight CCL zone circuits** (they all seem to be used even though the installer’s notes only list six). 
-* **The ‘global AT’ anti-tamper loop** for the sensors 
-* **The ‘tamper return’ (TR)** for the strobe and siren 
-* **Two of the three original outputs** Actually only one was in use, with two wires -- probably the strobe and siren together, so now I can separate them.  
+* **The ‘global AT’ anti-tamper loop** (shared by all the sensors)  
+* **The ‘tamper return’ (TR)** (for the strobe and siren anti-tamper circuits)
+* **Two of the three original outputs**. Only one was in use, with two wires, probably the strobe and siren together -- so now I can separate them.
 * **The original radio receiver** for a wireless sensor. It is an independent box next to the main box, and it presents to the main box simply as a CCL zone, so why not keep it?
 * **The existing lead-acid battery backup and transformer**, with automatic switchover, and sensors showing the battery level and whether it is running on the backup   
-* **Connection by Ethernet** preferred, with WiFi as an option 
-* **Ability to reprogram**, should communication be lost, by a simple USB connection from a computer running ESPHome Dashboard and a processor flasher -- fiddling with headers or having to disconnect the alarm circuits is not wanted. 
+* **Connection by Ethernet** preferred, with WiFi as an option (see discussion below)
+* **Ability to reprogram**, should communication be lost, by a simple USB connection from a computer running ESPHome Dashboard and a processor flasher -- fiddling with headers or having to disconnect the alarm circuits before re-flashing is not acceptable. 
 
 The design objectives exclude:  
 * **The internal loudspeaker**. The control box is in the loft so the loudspeaker cannot be heard anyway. It would be possible to add an audio amp to an analogue output, but does not seem worth the effort because events will be monitıored in Home Assistant, and new wireless audio alarms can be easily added via Home Assistant if required.
-* **The alarm box lid anti-tamper switch**. The original system has a microswitch on the board with a proprietary coiled spring pressing against the lid. It cannot be bought off the shelf. It would be easy enough to unsolder the original and re-use it, or attach a microswitch with a roller lever elsewhere,  but I did not see the need in this case because the box is in the loft, so it would be hard to reach it without triggering several of the other sensors. 
+* **The alarm box lid anti-tamper switch**. The original system has a microswitch on the board with a proprietary coiled spring pressing against the lid. It cannot be bought off the shelf. It would be easy enough to unsolder the original and re-use it, or attach a microswitch with a roller lever elsewhere,  but I did not see the need in this case because the box is in the loft, so it would be impossible to reach it (even if you knew where it is) without triggering several of the other sensors first. 
 * **The Scantronic keypad**. To include it would mean having to crack the proprietary serial data protocal. It is theoretically possible, but the client had no great interest in re-using this keypad, so it was not attempted. With Alarmo one can use a mobile phone running Home Assistant and/or a Zigbee keypad such as Develco.    
 * **The Scantronic 'communicator' option**. None was not present in the existing installation anyway, and notifications to mobile phones can be easily set up with Alarmo. Like the keypad option, one would have to crack the proprietary parallel data protocol to re-use this. It is theoretically possible, but the client had no interest at all in alerts via the landline, so it was not attempted.    
 
 # Solutions
 
-I came up with three different Solutions (and a few variants), which I will detail on other pages soon. Here is a short overview: 
+I came up with three different Solutions (and a few variants), which I will detail on other pages soon. Here is a short overview. Solutions 2 and 3B are viable. Solution 3A should be, subject to fixing an ESPHome problem, and Solution 1 does not meet all the requirements. There is little difference in cost between the solutions. Other combinations of the solution parts are possible, but these are those that I built and tested, at least in the lab. 
 
 ## Solution 1
 * DevkitC v4 processor board (based on ESP32D) 
 * AZ-Delivery W5500 ethernet module 
 * Relays for the outputs 
 * Power from a 12V source (with external UPS) and an onboard DC-DC converter to provide 5v to the above boards. The processor and Ethernet module each have their own 5v to 3v3 conversion. The relay is 5V powered with low-trigger inputs.  
+
+Advantages:
+None
 
 Drawbacks: 
 1. Due to the shortage of 'free' GPIO pins (not used as strapping pins or startup PWM output) it would not be possible to reprogram the processor from scratch by connecting to the USB with all the alarm circuits connected, because they pull to ground. Given the poor accessibility of the location in this case, that is a biggie! 
@@ -73,11 +81,11 @@ Drawbacks:
 * Battery backup charging and switchover on power fail -- see further 'power supply options' below 
 * Sensor for battery level (third processor pin used for ADC) 
 * Sensor to indicate when the system is running on the backup battery
-* On-board FTDI board, because the WT32-ETH01 does not provide it. This is optional as it is only needed for reprogramming if communication via the network is lost for some reason, and it would be possible to connect using headers, but that is inconvenient in the locatin of this system and not an expensive addition.
+* On-board FTDI board, because the WT32-ETH01 does not provide it. This is only needed for reprogramming if communication via the network is lost for some reason, and it would be possible to connect using headers, but that is inconvenient in the locatin of this system and not an expensive addition.
 
 Power comes from the existing 19VAC transformer. 
 
-This solution makes for a rather crowded (but viable) board layout, even using the maximum size available, but is viable and works well via Ethernet. It can use WiFi when not in the metal box.  
+This solution makes for a rather crowded (but viable) board layout, but is viable and meets all the requirements. It can use WiFi when not in the metal box.  
 
 ## Solution 3A
 * S2 Mini board with ESP32-S2 processor 
@@ -86,6 +94,7 @@ This solution makes for a rather crowded (but viable) board layout, even using t
 
 Advantages: 
 1. Less crowded design than Solution 2. I love the ESP32-S2 because it has plenty of 'clean' GPIO pins (unaffected by strapping etc) -- so no I/O expander is needed. It has an onboard USB connector for flashing -- so no separate FTDI board is needed, it has as small footprint (35 x 26 mm), and it is cheap! 
+1. Simpler -- fewer components. 
 
 Drawbacks:
 1. The same problem with the W5500 Ethernet option on ESPHome occurred as in Solution 1. If this is fixed one day then this again becomes a viable option, but for now only works with WiFi.
