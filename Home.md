@@ -11,9 +11,10 @@ I came up with three different designs, mostly viable but with various drawbacks
 
 The home was already fitted with a Scantronic 9651 alarm system that the previous owner of the house had installed. It is evidently some years old, but still operational. An undated installer's note details six connected zones, but inspection revealed that all 8 are connected.  
 
-It comprises a Scantronic 9651EN-41 control box, a wireless sensor radio receiver, and one type  keypad and a combined strobe and siren unit on the front of the house (make and model unknown). The optional 'communicator' (a box for making notifications via a landline) is not present.   
+It comprises a Scantronic 9651EN-41 control box, a Scantronic AE-2 76R radio receiver (for 868.6625 MHz wireless sensors), and one Scantronic 9941 LCD keypad (that is the one without the tag proximity reader) and a combined strobe and siren unit on the front of the house whose (make and model unknown at the time of writing). No optional Scantronic 'communicator' (a box for making notifications via a landline) is present.   
 
-<pic to follow> 
+![Fig 1](https://github.com/AndySymons/Scantronic-9651-Hardwired-Alarm-Replacement-Board/assets/14819812/4c3e1e1a-600e-4811-9e33-479538579b60)
+
 
 The requirement was to use the existing sensors, anti-tamper circuits and alarm sounder (siren plus strobe) but interface them with Home Assistant to make it easier to program and to expand the alarm system with further wireless door, window and motion sensors, including those from surveillance cameras where applicable. 
 
@@ -29,9 +30,9 @@ I considered the [Konnected Alarm Panel Pro 12-Zone Conversion Kit](https://konn
 
 To me, it seems to leave a lot of DIY for a rather high price and partial functionality. 
 
-There are cheaper boards available from Konnected for 6 zones, and similar unbranded boards from China like this one[this one](https://www.ebay.co.uk/itm/265116509921), for example, but they di little more than put an ESP32 development board on a mother board with terminals ... and I can do that myself! 
+There are cheaper boards available from Konnected for 6 zones, and similar unbranded boards from China like [this one](https://www.ebay.co.uk/itm/265116509921), for example, but they do little more than put an ESP32 development board on a mother board with terminals ... and I can do that myself! 
  
-Making the board myself gave me the opportunity to make my board exactly the same size, and with the connectors in the same place, as the existing board. That would enable me to just swap the board and reconnect the wires as before. 
+Making the board myself gave me the opportunity to make my board exactly the same size, and with the same connections, as the existing board. That would enable me to just swap the board, reconnecting the wires as before. 
 
 The only 'problem' is that the original alarm has a metal box, so WiFi would not work work well if the board were inside. My first design therefore put the 'real board' outside but nearby the Scantronic control box, in a separate plastic enclosure and connected by a multicore 'umbilical cord' to a surrogate for the original board in the control box that simply acts as a cable connector. I eventually opted for Ethernet connection, making this unnecessary. I will return later to other reasons to connect an alarm system by Ethernet rather than WiFi. 
 
@@ -96,6 +97,18 @@ Drawbacks:
 This is the same as solution 3A, except that is uses the 
 * Youmile LAN8720 Ethernet module
 ... instead of the USR-E1 W5500. That board is a little bigger, but has the advantage that it works with ESPHome! 
+
+# In-box or external control unit / Ethernet or WiFi?   
+
+Any of the above Solutions can be constructed on a board the fits in the original Scantronic box or placed in a separate box outside. The Scantronic control box allows for bigger cards than the original fitted in this location. Apparently some Scantronic models use the larger board, but I do not know which ones. So space is no reason to put the board outside. 
+
+The only reason to have it outside is to ensure a strong WiFi signal. The downside is you need an extra enclosure (in plastic), somewhere to put it (with good WiFi reception) and an umbilical cord to connect it to the existing control box. I did this by creating a dummy board to put inside the box that replicates the existing connections and transfers them to the umbilical cord. 
+
+When I did this (with Solution 1) I was not using the battery backup either, so the original box became no more than a glorified junction box. If that is the case, then you might as well take away the original box and put the new plastic box in its place.  
+
+There are a few arguments for preferring Ethernet as a connection option. At first it was just the fact that a WiFi radio will not work inside a metal box — hence the plastic box and umbilical cord scenario. but there are more: For an alarm system, Ethernet will be more reliable and more secure. You do not want to be stuck with a dodgy WiFi when you need to disarm the system to get into the house, and you do not want a clever burglar somehow turning off or jamming the WiFi. Ethernet would give the alarm box a direct connection to the router (which should have its own UPS) and thence to the Home Assistant server (ditto). 
+
+So, if the new replacement board goes in the old box the only addition is an Ethernet cable fed in the back with the other wires. Once the box is closed it looks the same as before. Actually, if you are building from scratch you could do worse than buy an empty scantronic box, which can be bought on eBay for around £10.
 
 # Power supply options
 
