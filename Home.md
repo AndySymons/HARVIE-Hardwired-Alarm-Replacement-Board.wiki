@@ -38,20 +38,20 @@ The only 'problem' is that the original alarm has a metal box, so WiFi would not
 # Design objectives
 
 The ultimate objective was to replace the PCB in the Scantronic control box with one that fits in the same position with the same connection locations as the original. It should reproduce as many of the functions of the original as were actually in use. This includes  
-* All eight CCL zone circuits (they all seem to be used even though the installer’s notes only list six). 
-* The ‘global AT’ anti-tamper loop for the sensors 
-* The ‘tamper return’ (TR) for the sounder 
-* Two of the three original outputs (actually only one was in use, with two wires -- probably the strobe and siren together, so now I can separate them). 
-* The original radio receiver for a wireless sensor. It is an independent box next to the main box, and it presents to the main box simply as a CCL zone, so why not keep it?
-* The existing lead-acid battery backup and internal transformer, with automatic switchover, and sensors showing the battery level and whether it is running on the backup   
-* Connection by Ethernet preferred, with WiFi as an option 
-* Ability to reprogram, should communication be lost, by a simple USB connection from a computer running ESPHome Dashboard and a processor flasher   
+* **All eight CCL zone circuits** (they all seem to be used even though the installer’s notes only list six). 
+* **The ‘global AT’ anti-tamper loop** for the sensors 
+* **The ‘tamper return’ (TR)** for the strobe and siren 
+* **Two of the three original outputs** Actually only one was in use, with two wires -- probably the strobe and siren together, so now I can separate them.  
+* **The original radio receiver** for a wireless sensor. It is an independent box next to the main box, and it presents to the main box simply as a CCL zone, so why not keep it?
+* **The existing lead-acid battery backup and transformer**, with automatic switchover, and sensors showing the battery level and whether it is running on the backup   
+* **Connection by Ethernet** preferred, with WiFi as an option 
+* **Ability to reprogram**, should communication be lost, by a simple USB connection from a computer running ESPHome Dashboard and a processor flasher -- fiddling with headers or having to disconnect the alarm circuits is not wanted. 
 
-It does not include:  
-* The internal loudspeaker. The box is in the loft and it cannot be heard anyway. It would be possible to add an audio amp to an analogue output, but does not seem worth the effort because new wireless audio alarms can be easily added via Home Assistant. 
-* The alarm box lid anti-tamper switch. The original system has a microswitch on the board with a proprietary coiled spring pressing against the lid. It cannot be bought off the shelf. It would be easy enough to unsolder the original and re-use it, or attach a microswitch with a roller lever elsewhere,  but I did not see the need in this case because the box is in the loft, so it would be hard to reach it without triggering several of the other sensors. 
-* The existing keypad. To include it would mean having to crack the proprietary serial data protocal to re-use this. It is theoretically possible, but the client had no great interest in re-using this keypad, so it was not attempted. With Alarmo one can use a mobile phone running Home Assistant and/or a Zigbee keypad such as Develco.    
-* The 'communicator' option. None was not present in the existing installation anyway, and notifications to mobile phones can be easily set up with Alarmo. Like the keypad option, one would have to crack the proprietary parallel data protocol to re-use this. It is theoretically possible, but the client had no interest at all in alerts via the landline, so it was not attempted.    
+The design objectives exclude:  
+* **The internal loudspeaker**. The control box is in the loft so the loudspeaker cannot be heard anyway. It would be possible to add an audio amp to an analogue output, but does not seem worth the effort because events will be monitıored in Home Assistant, and new wireless audio alarms can be easily added via Home Assistant if required.
+* **The alarm box lid anti-tamper switch**. The original system has a microswitch on the board with a proprietary coiled spring pressing against the lid. It cannot be bought off the shelf. It would be easy enough to unsolder the original and re-use it, or attach a microswitch with a roller lever elsewhere,  but I did not see the need in this case because the box is in the loft, so it would be hard to reach it without triggering several of the other sensors. 
+* **The Scantronic keypad**. To include it would mean having to crack the proprietary serial data protocal. It is theoretically possible, but the client had no great interest in re-using this keypad, so it was not attempted. With Alarmo one can use a mobile phone running Home Assistant and/or a Zigbee keypad such as Develco.    
+* **The Scantronic 'communicator' option**. None was not present in the existing installation anyway, and notifications to mobile phones can be easily set up with Alarmo. Like the keypad option, one would have to crack the proprietary parallel data protocol to re-use this. It is theoretically possible, but the client had no interest at all in alerts via the landline, so it was not attempted.    
 
 # Solutions
 
