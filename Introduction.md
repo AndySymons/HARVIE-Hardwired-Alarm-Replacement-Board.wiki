@@ -77,6 +77,10 @@ Some are simple variants of each other, but calling them 3a, 3b etc proved too c
 * 5V 2 Relay Module for the outputs 
 * Power from a 12V source (with external UPS) and an onboard DC-DC converter to provide 5v to the above boards. The processor and Ethernet module each have their own 5v to 3v3 conversion. The relay is 5V powered with low-trigger inputs.  
 
+
+![Hardwired Alarm Interface Project](https://github.com/AndySymons/Scantronic-9651-Hardwired-Alarm-Replacement-Board/assets/14819812/788d25cf-78f0-47cf-9146-84489f373911) ![Hardwired Alarm Interface Project](https://github.com/AndySymons/Scantronic-9651-Hardwired-Alarm-Replacement-Board/assets/14819812/33c72167-d578-4b7d-9c93-132d3eb35c5d)
+
+
 Advantages:
 None
 
