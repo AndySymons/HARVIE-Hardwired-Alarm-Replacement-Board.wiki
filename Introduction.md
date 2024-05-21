@@ -66,115 +66,34 @@ The design objectives exclude:
 
 # Solutions
 
-I so far came up with no fewer than six different solutions, which I summarise below and will detail on other pages soon. 
+I so far came up with no fewer than six different solutions, which I summarise below and detail on separate Wiki pages. 
 
 
 | S | Processor  | Serial  | Ethernet     | I/O MUX  | Output     | Full req | Issues | Viable now |
 | - | ---------- | ------- | ----------   | -------- | ---------- | -------- | ------ |----------- |
-| 1 | DevkitC    | onboard | AZ-D W5500   | MCP23017 | 5V 2-Relay | No       | Issue  | No         |
+| 1 | DevkitC    | onboard | AZ-D W5500   | None(*)  | 5V 2-Relay | No(*)    | Issue  | No         |
 | 2 | WT32-ETH01 | FT232RL | onboard      | MCP23017 | 5V 2-Relay | Yes      | None   | Yes        |
 | 3 | S2 Mini    | onboard | USR-E1 W5500 | None     | 5V 2-Relay | Yes      | Issue  | No         |
 | 4 | S2 Mini    | onboard | LAN8720      | None     | 5V 2-Relay | Yes      | Issue  | No         |
 | 5 | WROOM-32D  | onboard | LAN8720      | MCP23017 | 5V 2-Relay | Yes      | Issue  | No         |
 | 6 | WROOM-32D  | onboard | USR-E1 W5500 | MCP23017 | 5V 2-Relay | Yes      | None   | Yes        |
 
+(*) The solution 1 prototype was built without an I/O multiplexer (expander) but if that were added it would meet the requirements. There is however no point in doing that unless the issue with the Ethernet connection to the AZ-Delivery W5500 module is fixed.
 
-All Solutions 1 have the option to add backup battery management -- that is covered in a separate chapter 'Power supply options'. 
-
-## Solution 1
-![DevkitC v4 processor board](https://github.com/AndySymons/Scantronic-9651-Hardwired-Alarm-Replacement-Board/assets/14819812/e632dac3-70f3-498d-b956-35011bacc4a7) ![AZ-Delivery W5500 ethernet module](https://github.com/AndySymons/Scantronic-9651-Hardwired-Alarm-Replacement-Board/assets/14819812/f7c24208-8ace-4fa9-bf8e-6a78624d9984)![5V 2 Relay Module](https://github.com/AndySymons/Scantronic-9651-Hardwired-Alarm-Replacement-Board/assets/14819812/62486851-b6fe-4d35-8f3a-3f1dfac4dc6c)
-
-* DevkitC v4 processor board (based on ESP32D) 
-* AZ-Delivery W5500 ethernet module 
-* 5V 2 Relay Module for the outputs 
-* Power from a 12V source (with external UPS) and an onboard DC-DC converter to provide 5v to the above boards. The processor and Ethernet module each have their own 5v to 3v3 conversion. The relay is 5V powered with low-trigger inputs.  
-
-
-![Hardwired Alarm Interface Project](https://github.com/AndySymons/Scantronic-9651-Hardwired-Alarm-Replacement-Board/assets/14819812/788d25cf-78f0-47cf-9146-84489f373911) ![Hardwired Alarm Interface Project](https://github.com/AndySymons/Scantronic-9651-Hardwired-Alarm-Replacement-Board/assets/14819812/33c72167-d578-4b7d-9c93-132d3eb35c5d)
-
-
-Advantages:
-None
-
-Drawbacks: 
-1. Due to the shortage of 'free' GPIO pins (not used as strapping pins or startup PWM output) it would not be possible to reprogram the processor from scratch by connecting to the USB with all the alarm circuits connected, because they pull to ground. Given the poor accessibility of the location in this case, that is a biggie! 
-1. I could not get the W5500 Ethernet option working with ESPHome. I raised it as an issue with the ESPHome people but have not had a response, far less a fix, to date.    
-1. It is not possible to include management of the battery backup because too few GPIO pins). 
-
- 
-## Solution 2 
-![WT32-ETH01 Ethernet Module](https://github.com/AndySymons/Scantronic-9651-Hardwired-Alarm-Replacement-Board/assets/14819812/cc59d0e6-dcc3-46b8-9c7f-a51528e609b2) ![MCP23017 16-bit I:O Expander](https://github.com/AndySymons/Scantronic-9651-Hardwired-Alarm-Replacement-Board/assets/14819812/aea0ee45-b26d-41b7-8dc9-5310433a2503) ![5V 2 Relay Module](https://github.com/AndySymons/Scantronic-9651-Hardwired-Alarm-Replacement-Board/assets/14819812/0435f69b-04e2-47e8-b99a-1fbf023083ea) ![FT232RL 3 3V 5 5V FTDI Mini USB to TTL Serial Converter](https://github.com/AndySymons/Scantronic-9651-Hardwired-Alarm-Replacement-Board/assets/14819812/e95c9100-8e1c-4050-9e9c-4e4b2a65a497)
-
-* WT32-ETH01 Ethernet Module with ESP32-WROOM processor and onboard LAN7820 Ethernet module 
-* MCP23017 16-bit I/O Expander (Multiplexer) -- used for all digital input and outputs because the WT32-ETH01 only provides three usable GPIO pins. 
-* 5V 2 Relay Module for the outputs 
-* FT232RL 3.3V 5.5V FTDI Mini USB to TTL Serial Converter, because the WT32-ETH01 does not provide serial reprogramming onboard. This is only needed for reprogramming if communication via the network is lost for some reason, and it would be possible to connect using headers, but that is inconvenient in the location of this system and not an expensive addition.
-* Battery backup charging, switchover and sensing as described in 'Power supply options' below 
-
-Power comes from the existing 19VAC transformer. 
-
-This solution makes for a rather crowded (but viable) board layout, but is viable and meets all the requirements. It can use WiFi when not in the metal box.  
-
-## Solution 3
-
-![WEMOS Lolin S2 Mini development board](https://github.com/AndySymons/Scantronic-9651-Hardwired-Alarm-Replacement-Board/assets/14819812/bf178e17-c9db-4aa5-883c-300a6f3c21e7) ![USR-E1 W5500 Ethernet Module](https://github.com/AndySymons/Scantronic-9651-Hardwired-Alarm-Replacement-Board/assets/14819812/55524bc0-6da5-4ce0-be32-e2775bd54203) ![5V 2 Relay Module](https://github.com/AndySymons/Scantronic-9651-Hardwired-Alarm-Replacement-Board/assets/14819812/1c23f33f-328a-4f2d-bda9-05d94d69d546)
-
-* WEMOS Lolin S2 Mini development board -- with ESP32-S2 processor 
-* USR-E1 W5500 Ethernet module
-* 5V 2 Relay Module for the outputs 
-* Battery backup charging, switchover and sensing as described in 'Power supply options' below 
-
-Advantages: 
-1. Less crowded design than Solution 2. I love the ESP32-S2 because it has plenty of 'clean' GPIO pins (unaffected by strapping etc) -- so no I/O expander is needed. It has an onboard USB connector for flashing -- so no separate FTDI board is needed, it has as small footprint (35 x 26 mm), and it is cheap! 
-1. Simpler -- fewer components. 
-
-Drawbacks:
-1. The same problem with the W5500 Ethernet option on ESPHome occurred as in Solution 1. If this is fixed one day then this again becomes a viable option, but for now only works with WiFi.
-1. To achieve the small footprint, the ESP32-S2 uses double headers, making the prototype board a little more difficult to construct. My solution is to use matrix board and stand the board off on a double header socket, so the wiring to the 'inside' pins can be soldered with the board out of the way, and pass under the board when it is re-inserted.
-1. At the time of writing, ESP32-S2 for some unknown reason cannot be flashed with the ESPHome Web flasher. The solution is to use the Adafruit ESPTool for the first flash after downloading the bin file from ESPHome Web Step 1. A small but annoying inconvenience! After the first flash the S2 can be reprogrammed over WiFi or Ethernet using the ESPHome Dashboard as usual. 
-
-## Solution 4
-
-![WEMOS Lolin S2 Mini development board](https://github.com/AndySymons/Scantronic-9651-Hardwired-Alarm-Replacement-Board/assets/14819812/bf178e17-c9db-4aa5-883c-300a6f3c21e7)  ![Youmile LAN8720 Ethernet module](https://github.com/AndySymons/Scantronic-9651-Hardwired-Alarm-Replacement-Board/assets/14819812/8f325b3a-bd11-4a91-a7ae-3b8fae4e9491) ![5V 2 Relay Module](https://github.com/AndySymons/Scantronic-9651-Hardwired-Alarm-Replacement-Board/assets/14819812/1c23f33f-328a-4f2d-bda9-05d94d69d546)
-
-This is the same as solution 3, with the Lolin S2 Mini ESP32-S2 processor, except that is uses the 
-* Youmile LAN8720 Ethernet module
-
-... instead of the USR-E1 W5500. I thought that the more established LAN8720 was perhaps more likely to work with ESPHome than the newer W5500, which is also the only one that usesSPI rather than RMII to connect to the processor. Sadly I was wrong. This configuration fell down at the compile stage. Apparently a missing library element. It seems that the ESP32-S2 is the immature interloper in ESPHome.  
-I raised an issue on GitHub, but until it is fixed, Solution 4 is not viable.   
-
-## Solution 5 
-![NodeMCU ESP32-WROOM-32D Development Board](https://github.com/AndySymons/Scantronic-9651-Hardwired-Alarm-Replacement-Board/assets/14819812/23c9b4ed-1ca1-451c-8ff9-bca799c99e4c) ![MCP23017 16-bit I:O Expander](https://github.com/AndySymons/Scantronic-9651-Hardwired-Alarm-Replacement-Board/assets/14819812/1e15201d-e344-418b-b6d3-e0dd4d5239c6) ![Youmile LAN8720 Ethernet module](https://github.com/AndySymons/Scantronic-9651-Hardwired-Alarm-Replacement-Board/assets/14819812/e5d7b98d-196d-4f9d-882f-809782319df9) ![5V 2 Relay Module](https://github.com/AndySymons/Scantronic-9651-Hardwired-Alarm-Replacement-Board/assets/14819812/b5449abd-ee29-44b8-97f4-47b7f4882463)
-
-* NodeMCU ESP32-WROOM-32D development board 
-* MCP23017 16-bit I/O Expander (Multiplexer) -- used for all digital input and outputs because the WT32-ETH01 only provides three usable GPIO pins. 
-* Youmile LAN8720 Ethernet module
-* 5V 2 Relay Module for the outputs 
-* Battery backup charging, switchover and sensing as described in 'Power supply options' below 
-
-In other words, a combination of the processor from solution 1 (not ESP32-S2), the I/O expander from Solution 2 (to overcome the pin limitations) and the Ethernet module from Solution 4 (more likely to work with ESP32D?). It would lose space compared with Solution 2 by having a separate processor boards, but make it up again by not needing the FTDI card (the NodeMCU ESP32-WROOM-32D has serial programming via USB).  
-
-Sadly, this one failed due to what looks like another ESPHome issue "ETH Driver instal error". I will report it on GitHub, but until there is a resolution, this solution will not work. 
-
-
-## Solution 6 
-
-![NodeMCU ESP32-WROOM-32D Development Board](https://github.com/AndySymons/Scantronic-9651-Hardwired-Alarm-Replacement-Board/assets/14819812/23c9b4ed-1ca1-451c-8ff9-bca799c99e4c) ![MCP23017 16-bit I:O Expander](https://github.com/AndySymons/Scantronic-9651-Hardwired-Alarm-Replacement-Board/assets/14819812/1e15201d-e344-418b-b6d3-e0dd4d5239c6) ![USR-E1 W5500 Ethernet Module](https://github.com/AndySymons/Scantronic-9651-Hardwired-Alarm-Replacement-Board/assets/14819812/55524bc0-6da5-4ce0-be32-e2775bd54203) ![5V 2 Relay Module](https://github.com/AndySymons/Scantronic-9651-Hardwired-Alarm-Replacement-Board/assets/14819812/b5449abd-ee29-44b8-97f4-47b7f4882463)
-
-This is as Solution 5 except for the use of the USR-E1 W5500 Ethernet module. This one did work! 
-
-The NodeMCU ESP32-WROOM-32D has a few more available I/O pins than the DevkitC but the W5500 SPI interface uses six, so there are still not enough left for all inputs and outputs unless the I/O expander is used. It is however possible to put the output relays directly on the board, so there are several spare inputs available and a few more outputs, should more be required. 
-
-As the USR-E1 W5500 Ethernet module is smaller than the Youmile LAN8720, the board is slightly less crowded. 
-The NodeMCU ESP32-WROOM-32D and USR-E1 have single headers, making wiring easy. 
-
+Each solution is described on a separate page in this Wiki. 
+All Solutions have the option to add backup battery management -- that is covered on a separate page 'Power supply options'. 
 
 # Summary of Solution pros and cons 
 
-The clear winner now is Solution 3, because it meets all the requirements and works. I would prefer Solution 2 if it were viable, because it is the simplest and most compact, closeşy followed by Solution 4 for the same reason. Solution 1 was also simple, but not suitable if battery backup monitoring or re-programming without disconnecting the alarm circuits is required. 
+All of these solutions _should_ be viable, but no fewer than four failed due to various different ESPHome Ethernet issues. The issues have been raised on GitHub, but there does not appear to be any capacity to fix them soon, so those solutions are not viable for now. 
 
-There is little difference in cost between the solutions. Other combinations of the solution parts are possible, but these are those that I built and tested, at least in the lab. 
- 
+If they were all viable, I would choose the simplest with the smallest board area - solution 3. Solution 4 is similar but the Ethernet module is a little bigger. Both these solutions use the S2, which does not require an additional I/O multiplexer because it has enough free pins, nor an FTDI board because it has a serial programming capability on board. 
+
+The others are all similar in area and complexity. Solution 2 gains by having processor and Ethernet combined, but loses that again if an FTDI board is added to meet the requirement to be able to reprogram it simply. Still an attractive option.
+
+Solution 6 has the simplicity that no double headers are used, so wiring is a little easier - and the USR-E1 is compact. The others all include double headers due to inclusion of an Ethernet module with double headers (YouMile LAN8720, AZ-Delivery W5500), and/or the S2 Mini dev board. That is not a big problem for me, but might be a tie-breaker!
+
+There is little difference in cost between the solutions. Those with more boards will be a few pounds more, but none of the boards is  expensive, even on Amazon one-day delivery in the UK. Direct order from China can be a bit cheaper for those with more patience! 
 
 # In-box or external control unit / Ethernet or WiFi?   
 
@@ -186,18 +105,5 @@ When I did this (with Solution 1) I was not using the battery backup either, so 
 
 There are a few arguments for preferring Ethernet as a connection option. At first it was just the fact that a WiFi radio will not work inside a metal box — hence the plastic box and umbilical cord scenario. but there are more: For an alarm system, Ethernet will be more reliable and more secure. You do not want to be stuck with a dodgy WiFi when you need to disarm the system to get into the house, and you do not want a clever burglar somehow turning off or jamming the WiFi. Ethernet would give the alarm box a direct connection to the router (which should have its own UPS) and thence to the Home Assistant server (ditto). 
 
-So, if the new replacement board goes in the old box the only addition is an Ethernet cable fed in the back with the other wires. Once the box is closed it looks the same as before. Actually, if you are building from scratch you could do worse than buy an empty scantronic box, which can be bought on eBay for around £10.
+So, if the new replacement board goes in the old box the only addition is an Ethernet cable fed in the back with the other wires. Once the box is closed it looks the same as before. Actually, if you are building from scratch you could do worse than buy an empty Scantronic box, which can be bought on eBay for around £10.
 
-# Power supply options
-
-The current system uses a 21V AC transformer input and a 12V lead-acid battery, presumably with a circuit to charge the battery and to use it if the mains goes off. 
-
-There are two power supply options, which can be combined with Solutions 2 or 3 above. They all start with a 12V supply, but Solution 1 has no spare pins for the additional sensors.    
-1. Re-use the existing 19V transformer and battery backup 
-2. Replace the existing system with a modern Lithium battery UPS.   
-
-Lithium ion-based uninterruptible power supplies are smaller, cheaper, and allegedly more reliable and longer-lasting than lead-acid systems. They are readily available with ratings around 1-2Ah, which is enough to run the system for a few hours. If that is enough, then that is an easy option. However, there would be no battery level or battery mode indicators in Home Assistant. 
-
-Larger UPSa and battery backup systems still use lead-acid gel batteries. Scantronic recommends a 7Ah battery (pretty much the industry norm), to keep the system running for at least 48 hours. This solution will have its own page shortly!  
-
- 
