@@ -69,14 +69,14 @@ The design objectives exclude:
 I so far came up with no fewer than six different solutions, which I summarise below and detail on separate Wiki pages. 
 
 
-| S | Processor  | Serial  | Ethernet     | I/O MUX  | Output     | Full req | Issues | Viable now |
-| - | ---------- | ------- | ----------   | -------- | ---------- | -------- | ------ |----------- |
-| 1 | DevkitC    | onboard | AZ-D W5500   | None(*)  | 5V 2-Relay | No(*)    | Issue  | No         |
-| 2 | WT32-ETH01 | FT232RL | onboard      | MCP23017 | 5V 2-Relay | Yes      | None   | Yes        |
-| 3 | S2 Mini    | onboard | USR-E1 W5500 | None     | 5V 2-Relay | Yes      | Issue  | No         |
-| 4 | S2 Mini    | onboard | LAN8720      | None     | 5V 2-Relay | Yes      | Issue  | No         |
-| 5 | WROOM-32D  | onboard | LAN8720      | MCP23017 | 5V 2-Relay | Yes      | Issue  | No         |
-| 6 | WROOM-32D  | onboard | USR-E1 W5500 | MCP23017 | 5V 2-Relay | Yes      | None   | Yes        |
+| S | Processor  | Serial  | Ethernet      | I/O MUX  | Output     | Full req | Issues | Viable now |
+| - | ---------- | ------- | ------------- | -------- | ---------- | -------- | ------ |----------- |
+| 1 | DevkitC    | onboard | AZ-D W5500    | None(*)  | 5V 2-Relay | No(*)    | Issue  | No         |
+| 2 | WT32-ETH01 | FT232RL | onboard       | MCP23017 | 5V 2-Relay | Yes      | None   | Yes        |
+| 3 | S2 Mini    | onboard | USR-ES1 W5500 | None     | 5V 2-Relay | Yes      | Issue  | No         |
+| 4 | S2 Mini    | onboard | LAN8720       | None     | 5V 2-Relay | Yes      | Issue  | No         |
+| 5 | WROOM-32D  | onboard | LAN8720       | MCP23017 | 5V 2-Relay | Yes      | Issue  | No         |
+| 6 | WROOM-32D  | onboard | USR-ES1 W5500 | MCP23017 | 5V 2-Relay | Yes      | None   | Yes        |
 
 (*) The solution 1 prototype was built without an I/O multiplexer (expander) but if that were added it would meet the requirements. There is however no point in doing that unless the issue with the Ethernet connection to the AZ-Delivery W5500 module is fixed.
 
@@ -91,7 +91,7 @@ If they were all viable, I would choose the simplest with the smallest board are
 
 The others are all similar in area and complexity. Solution 2 gains by having processor and Ethernet combined, but loses that again if an FTDI board is added to meet the requirement to be able to reprogram it simply. Still an attractive option.
 
-Solution 6 has the simplicity that no double headers are used, so wiring is a little easier - and the USR-E1 is compact. The others all include double headers due to inclusion of an Ethernet module with double headers (YouMile LAN8720, AZ-Delivery W5500), and/or the S2 Mini dev board. That is not a big problem for me, but might be a tie-breaker!
+Solution 6 has the simplicity that no double headers are used, so wiring is a little easier - and the USR-ES1 is compact. The others all include double headers due to inclusion of an Ethernet module with double headers (YouMile LAN8720, AZ-Delivery W5500), and/or the S2 Mini dev board. That is not a big problem for me, but might be a tie-breaker!
 
 There is little difference in cost between the solutions. Those with more boards will be a few pounds more, but none of the boards is  expensive, even on Amazon one-day delivery in the UK. Direct order from China can be a bit cheaper for those with more patience! 
 
