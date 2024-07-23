@@ -8,4 +8,10 @@
 
 Power comes from the existing 19VAC transformer. 
 
-This solution makes for a rather crowded (but viable) board layout, but is viable and meets all the requirements. It can use WiFi when not in the metal box.  
+This solution makes for a rather crowded board layout, but it fits on the larger sized master matrix board if no battery backup circuitry is required. Then it meets all the requirements.
+
+### Notes
+1. My WT32-ETH01 came with the headers already soldered on the wrong way up (not without headers as pictured) - i.e. on top of the board pointing upwards rather than under the board pointing down as I needed them for mating with two rows of female headers that act as a socket mounted on the matrix mother board. I unsoldered them and soldered new ones pointing down. If possible, order with headers in the right orientation or without headers! 
+1. My FT232RL module came with an angled header on top of the board (as pictured). I wanted a straight header pointing down for mating with a female header that acts as a socket mounted on the matrix mother board. I unsoldered them and soldered new ones pointing down. If possible, order with headers in the right orientation or without headers! 
+1. The FT232RL module has no mounting holes. The header / plug acts as a support on the back end; I glued two nylon screws near the corners at the front end to facilitate fixing to the matrix mother board. 
+1. MCP23017 16-bit I/O Expander came without headers. I soldered some on, but found a design flaw: the double header at the end is not on the same 0.1 inch grid as the long header on the side! I solved this (inelegantly) by replacing the double header with a single (each pair is connected together so there is not reason to have a double!), taking the plastic skirt off, then bending the pins with pliers so that they are correctly aligned with a female header socket mounted on the matrix mother board. 
