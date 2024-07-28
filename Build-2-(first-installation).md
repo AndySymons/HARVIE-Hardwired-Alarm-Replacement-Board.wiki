@@ -56,7 +56,11 @@ That's all!
 ### FTDI board, BOOT and RST buttons 
 This is optional, but the WT32-ETH01 does not have an on-board serial interface and I wanted to be sure to be able to reprogram the board _in situ_ if necessary. I therefore added this board and the BOT and RST buttons. Thus, a computer can be plugged into the FTDI board using a mini USB cable and the unit programmed with the help of RTS and BOOT. 
 
-Connections are as in the table above, plus GND (but not Vcc). 
+Connections are as in the table above, plus GND. 
+
+Vcc can be used to provide power to the processor, but I do not use it because it is simpler to keep the processor powered from the board in the usual way rather have jumpers to disconnect the processor's 5V power and connect its 3V3 power to the FTDI board.  
+
+Note that the FTDI board voltage jumper must in any case be set to 3V3, not 5V, so that it provides the correct signal level to the ESP32 processor. 
 
 ### I/O expander (multiplexer) board. 
 
