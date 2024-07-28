@@ -54,7 +54,7 @@ That's all!
     
 
 ### FTDI board, BOOT and RST buttons 
-This is optional, but the WT32-ETH01 does not have an on-board serial interface and I wanted to be sure to be able to reprogram the board _in situ_ if necessary. I therefore added this board and the BOT and RST buttons. Thus, a computer can be plugged into the FTDI board using a mini USB cable and the unit programmed with the help of RTS and BOOT. 
+This is optional, but the WT32-ETH01 does not have an on-board serial interface and I wanted to be sure to be able to reprogram the board _in situ_ if necessary. I therefore added this board and the BOT and RST buttons. Thus, a computer can be plugged into the FTDI board using a mini USB cable and the unit programmed with the help of RST and BOOT. 
 
 Connections are as in the table above, plus GND. 
 
