@@ -43,7 +43,19 @@ There are cheaper boards available from Konnected for 6 zones, and similar unbra
  
 Making the board myself gave me the opportunity to make my board exactly the same size, and with the same connections, as the existing board. That would enable me to just swap the board, reconnecting the wires as before. 
 
-The only 'problem' is that the original alarm has a metal box, so WiFi would not work work well if the board were inside. My first design therefore put the 'real board' outside but nearby the Scantronic control box, in a separate plastic enclosure and connected by a multicore 'umbilical cord' to a surrogate for the original board in the control box that simply acts as a cable connector. I eventually opted for Ethernet connection, making this unnecessary. I will return later to other reasons to connect an alarm system by Ethernet rather than WiFi. 
+The only 'problem' is that the original alarm has a metal box, so WiFi would not work work well if the board were inside. My first design therefore put the 'real board' outside but nearby the Scantronic control box, in a separate plastic enclosure and connected by a multicore 'umbilical cord' to a surrogate for the original board in the control box that simply acts as a cable connector. I eventually opted for Ethernet connection, making this unnecessary. I will return later to other reasons to connect an alarm system by Ethernet rather than WiFi.
+
+# In-box or external control unit / Ethernet or WiFi?   
+
+Any of the above Solutions can be constructed on a board the fits in the original Scantronic box or placed in a separate box outside. The Scantronic control box allows for bigger cards than the original fitted in this location. Apparently some Scantronic models use the larger board, but I do not know which ones. So space is no reason to put the board outside. 
+
+The only reason to have it outside is to ensure a strong WiFi signal. The downside is you need an extra enclosure (in plastic), somewhere to put it (with good WiFi reception) and an umbilical cord to connect it to the existing control box. I did this by creating a dummy board to put inside the box that replicates the existing connections and transfers them to the umbilical cord. 
+
+When I did this (with Solution 1) I was not using the battery backup either, so the original box became no more than a glorified junction box. If that is the case, then you might as well take away the original box and put the new plastic box in its place.  
+
+There are a few arguments for preferring Ethernet as a connection option. At first it was just the fact that a WiFi radio will not work inside a metal box — hence the plastic box and umbilical cord scenario. but there are more: For an alarm system, Ethernet will be more reliable and more secure. You do not want to be stuck with a dodgy WiFi when you need to disarm the system to get into the house, and you do not want a clever burglar somehow turning off or jamming the WiFi. Ethernet would give the alarm box a direct connection to the router (which should have its own UPS) and thence to the Home Assistant server (ditto). 
+
+So, if the new replacement board goes in the old box the only addition is an Ethernet cable fed in the back with the other wires. Once the box is closed it looks the same as before. Actually, if you are building from scratch you could do worse than buy an empty Scantronic box, which can be bought on eBay for around £10. 
 
 # Design objectives
 
@@ -64,7 +76,7 @@ The design objectives exclude:
 * **The Scantronic keypad**. To include it would mean having to crack the proprietary serial data protocal. It is theoretically possible, but the client had no great interest in re-using this keypad, so it was not attempted. With Alarmo one can use a mobile phone running Home Assistant and/or a Zigbee keypad such as Develco.    
 * **The Scantronic 'communicator' option**. None was not present in the existing installation anyway, and notifications to mobile phones can be easily set up with Alarmo. Like the keypad option, one would have to crack the proprietary parallel data protocol to re-use this. It is theoretically possible, but the client had no interest at all in alerts via the landline, so it was not attempted.    
 
-# Solutions
+# Candidate Solutions
 
 I so far came up with no fewer than six different solutions, which I summarise below and detail on separate Wiki pages. 
 
@@ -78,14 +90,14 @@ I so far came up with no fewer than six different solutions, which I summarise b
 | 5 | WROOM-32D  | onboard | LAN8720       | MCP23017 | 5V 2-Relay | Yes      | Issue  | No         |
 | 6 | WROOM-32D  | onboard | USR-ES1 W5500 | MCP23017 | 5V 2-Relay | Yes      | None   | Yes        |
 
-(*) The solution 1 prototype was built without an I/O multiplexer (expander) but if that were added it would meet the requirements. There is however no point in doing that unless the issue with the Ethernet connection to the AZ-Delivery W5500 module is fixed.
+(*) The solution 1 prototype was built without an I/O multiplexer (expander) but if that were added it would meet the requirements in theory. There is however no point in doing that unless the issue with the Ethernet connection to the AZ-Delivery W5500 module is fixed.
 
 Each solution is described on a separate page in this Wiki. 
 All Solutions have the option to add backup battery management -- that is covered on a separate page 'Power supply options'. 
 
-# Summary of Solution pros and cons 
+### Summary of Candidate Solution pros and cons 
 
-All of these solutions _should_ be viable, but no fewer than four failed due to various different ESPHome Ethernet issues. The issues have been raised on GitHub, but there does not appear to be any capacity to fix them soon, so those solutions are not viable for now. 
+All of these solutions _should_ be viable, but no fewer than four failed due to ESPHome Ethernet issues. The issues have been raised on GitHub, but there does not appear to be any capacity to fix them soon, so those solutions are not viable for now. 
 
 If they were all viable, I would choose the simplest with the smallest board area - solution 3. Solution 4 is similar but the Ethernet module is a little bigger. Both these solutions use the S2, which does not require an additional I/O multiplexer because it has enough free pins, nor an FTDI board because it has a serial programming capability on board. 
 
@@ -95,15 +107,12 @@ Solution 6 has the simplicity that no double headers are used, so wiring is a li
 
 There is little difference in cost between the solutions. Those with more boards will be a few pounds more, but none of the boards is  expensive, even on Amazon one-day delivery in the UK. Direct order from China can be a bit cheaper for those with more patience! 
 
-# In-box or external control unit / Ethernet or WiFi?   
+# Builds 
 
-Any of the above Solutions can be constructed on a board the fits in the original Scantronic box or placed in a separate box outside. The Scantronic control box allows for bigger cards than the original fitted in this location. Apparently some Scantronic models use the larger board, but I do not know which ones. So space is no reason to put the board outside. 
+## Build 1
+The first build was an experimental precursor to 'Solution 1' built without the Ethernet interface on a separate board with an umbilical cord. I never actually installed it because I decided that a board-for-board replacement was a neater solution, Ethernet was in any case a more secure connection option, and I wanted the I/O unencumbered by the need to disconnect some circuits in order to program it. It thus contributed to refining the specification but was abandoned before installation. 
 
-The only reason to have it outside is to ensure a strong WiFi signal. The downside is you need an extra enclosure (in plastic), somewhere to put it (with good WiFi reception) and an umbilical cord to connect it to the existing control box. I did this by creating a dummy board to put inside the box that replicates the existing connections and transfers them to the umbilical cord. 
-
-When I did this (with Solution 1) I was not using the battery backup either, so the original box became no more than a glorified junction box. If that is the case, then you might as well take away the original box and put the new plastic box in its place.  
-
-There are a few arguments for preferring Ethernet as a connection option. At first it was just the fact that a WiFi radio will not work inside a metal box — hence the plastic box and umbilical cord scenario. but there are more: For an alarm system, Ethernet will be more reliable and more secure. You do not want to be stuck with a dodgy WiFi when you need to disarm the system to get into the house, and you do not want a clever burglar somehow turning off or jamming the WiFi. Ethernet would give the alarm box a direct connection to the router (which should have its own UPS) and thence to the Home Assistant server (ditto). 
-
-So, if the new replacement board goes in the old box the only addition is an Ethernet cable fed in the back with the other wires. Once the box is closed it looks the same as before. Actually, if you are building from scratch you could do worse than buy an empty Scantronic box, which can be bought on eBay for around £10.
-
+## Build 2 
+This was the first build actually used. It is based on candidate solution 2 without battery backup or the KELLY keyboard interface because the target location did not require either of these. See the dedicated build 2 page for details. 
+   
+ 
