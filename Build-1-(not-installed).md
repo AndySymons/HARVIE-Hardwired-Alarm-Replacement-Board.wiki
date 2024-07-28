@@ -1,6 +1,25 @@
-The first build was an experimental precursor to 'Solution 1' built on a separate board with an umbilical cord. I never actually installed it because I decided that a board-for-board replacement was a neater solution, Ethernet was in any case a more secure connection option but the AZ-Delivery W5500 did not work, and I wanted the I/O unencumbered by the need to disconnect some circuits in order to program it. It thus contributed to refining the specification but was abandoned before installation.
+The first build was an experimental precursor to 'Solution 1' built on a separate board with an umbilical cord. 
+
+It has its own 12V power supply and (small) UPS bought off-the-shelf. 
+
+It does not use anything from the original box -- that just becomes a large junction box. 
+
+It works with WiFi but the AZ-Delivery W5500 Ethernet option did not work for reasons described in the 'Candidate Solution 1' chapter.    
+
+I never actually installed it because I decided 
+
+- a board-for-board replacement is a neater solution
+
+- Ethernet is a more secure and therefore desirable connection option
+
+- if I use Ethernet, putting it in a metal box would not be a problem
+
+- I want the I/O to be unencumbered by the need to disconnect some circuits in order to program it. 
 
 
+HARVIE 1 thus contributed to refining the specification but was abandoned before installation.
+
+I nevertheless commend this solution, without the Ethernet connection, to anyone who prefers to use a WiFi connection anyway and is happy to have the main board outside the Scantronic box. 
 
 ![60A24782-5D7E-42AD-A2C4-89C7305011FF_1_105_c](https://github.com/user-attachments/assets/a2c74776-e7e7-4d81-b8f8-eb70d03864e8)
 ![047ED016-2DC7-485B-A8AA-7D7F62D2B31C_1_105_c](https://github.com/user-attachments/assets/011b251a-6538-4af8-b76a-7caca1f7f6a3)
