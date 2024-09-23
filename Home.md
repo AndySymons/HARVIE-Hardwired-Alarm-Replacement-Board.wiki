@@ -1,6 +1,10 @@
-This project was for a family member, whom I shall call 'the client', who does not live close to me, so opportunities to survey, measure etc. were limited compared with doing a project in my own home. The challenge was to re-use the existing hardwired alarm sensors, but connect them to Home Assistant, where they will be integrated into Alarmo, along with a number of wireless sensors. 
+# Introduction 
 
-I came up with several different designs, mostly viable but with various pros and cons. _If you want a quick read go straight to the Summary of Solution Pros and Cons_    
+This project was for a family member who does not live close to me, so opportunities to survey, measure etc. were limited compared with doing a project in my own home. The challenge was to re-use the existing hardwired alarm sensors, but connect them to Home Assistant, where they are integrated into Alarmo, along with a number of wireless sensors. 
+
+I came up with several different designs, mostly viable but with various pros and cons. _If you want a quick read go straight to the Summary of Solution Pros and Cons_
+
+The home owner has a Tesla Powerwall power backup system for the whole house, so did not require the original Scantronic battery backup. I  nevertheless plan to design and test a battery backup solution for other installations as a separate project, *BARRY*.  
 
 # The existing system
 
@@ -43,13 +47,13 @@ Making the board myself gave me the opportunity to make my board exactly the sam
 
 The only 'problem' is that the original alarm has a metal box, so WiFi would not work work well if the board were inside. My first design therefore put the 'real board' outside but nearby the Scantronic control box, in a separate plastic enclosure and connected by a multicore 'umbilical cord' to a surrogate for the original board in the control box that simply acts as a cable connector. I eventually opted for Ethernet connection, making this unnecessary. I will return later to other reasons to connect an alarm system by Ethernet rather than WiFi.
 
-# In-box or external control unit / Ethernet or WiFi?   
+# Ethernet or WiFi?   
 
 Any of the above Solutions can be constructed on a board the fits in the original Scantronic box or placed in a separate box outside. The Scantronic control box allows for bigger cards than the original fitted in this location. Apparently some Scantronic models use the larger board, but I do not know which ones. So space is no reason to put the board outside. 
 
 The only reason to have it outside is to ensure a strong WiFi signal. The downside is you need an extra enclosure (in plastic), somewhere to put it (with good WiFi reception) and an umbilical cord to connect it to the existing control box. I did this by creating a dummy board to put inside the box that replicates the existing connections and transfers them to the umbilical cord. 
 
-When I did this (with Solution 1) I was not using the battery backup either, so the original box became no more than a glorified junction box. If that is the case, then you might as well take away the original box and put the new plastic box in its place.  
+When I did this (with Build 1) I was not using the battery backup either, so the original box became no more than a glorified junction box. If that is the case, then you might as well take away the original box and put the new plastic box in its place.  
 
 There are a few arguments for preferring Ethernet as a connection option. At first it was just the fact that a WiFi radio will not work inside a metal box — hence the plastic box and umbilical cord scenario. but there are more: For an alarm system, Ethernet will be more reliable and more secure. You do not want to be stuck with a dodgy WiFi when you need to disarm the system to get into the house, and you do not want a clever burglar somehow turning off or jamming the WiFi. Ethernet would give the alarm box a direct connection to the router (which should have its own UPS) and thence to the Home Assistant server (ditto). 
 
@@ -74,7 +78,7 @@ The design objectives exclude:
 * **The Scantronic keypad**. To include it would mean having to crack the proprietary serial data protocal. It is theoretically possible, but the client had no great interest in re-using this keypad, so it was not attempted. With Alarmo one can use a mobile phone running Home Assistant and/or a Zigbee keypad such as Develco.    
 * **The Scantronic 'communicator' option**. None was not present in the existing installation anyway, and notifications to mobile phones can be easily set up with Alarmo. Like the keypad option, one would have to crack the proprietary parallel data protocol to re-use this. It is theoretically possible, but the client had no interest at all in alerts via the landline, so it was not attempted.    
 
-# Candidate Solutions
+# Candidate Ethernet Solutions
 
 I so far came up with no fewer than six different solutions, which I summarise below and detail on separate Wiki pages. 
 
@@ -108,9 +112,9 @@ There is little difference in cost between the solutions. Those with more boards
 # Builds 
 
 ## Build 1
-The first build was an experimental precursor to 'Solution 1' built without the Ethernet interface on a separate board with an umbilical cord. I never actually installed it because I decided that a board-for-board replacement was a neater solution, Ethernet was in any case a more secure connection option, and I wanted the I/O unencumbered by the need to disconnect some circuits in order to program it. It thus contributed to refining the specification but was abandoned before installation. 
+The first build was without the Ethernet interface on a separate board with an umbilical cord. I never actually installed it because I decided that a board-for-board replacement was a neater solution, Ethernet is in any case a more secure connection option, and I wanted the I/O unencumbered by the need to disconnect some circuits in order to program it. It thus contributed to refining the specification but was abandoned before installation. See the dedicated [build 1 page](https://github.com/AndySymons/HARVIE-Hardwired-Alarm-Replacement-Board/wiki/Build-1-(not-installed)) for details. 
 
 ## Build 2 
-This was the first build actually used. It is based on candidate solution 2 without battery backup or the KELLY keyboard interface because the target location did not require either of these. See the dedicated build 2 page for details. 
+This was the first build actually used. It has a single board mounted in the Scantronic case and connected by Ethernet. It is based on candidate solution 2. See the dedicated [build 2](https://github.com/AndySymons/HARVIE-Hardwired-Alarm-Replacement-Board/wiki/Build-2-(first-installation)) page for details. 
    
  
