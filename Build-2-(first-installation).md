@@ -1,26 +1,28 @@
 This was the first build actually used. It is based on candidate solution 2 without battery backup or the KELLY keyboard interface because the target location did not require either of these. 
 
-# Physical layout
-![4A3C260A-B82A-40A0-968A-5242DF82FDE2_1_105_c](https://github.com/user-attachments/assets/ce5b9e8c-a727-4de3-83ed-1e1587f66d00)
 
 # Block schematic 
 ![240726 HARVIE Solution 2](https://github.com/user-attachments/assets/0b6d28e3-8bda-43d0-a0ff-4b09e9be4f01)
 
-... or downlaod as PDF
+... or download as PDF
 [240726 HARVIE Solution 2.pdf](https://github.com/user-attachments/files/16404134/240726.HARVIE.Solution.2.pdf)
 
-# Circuit narrative 
+# Physical layout
+![4A3C260A-B82A-40A0-968A-5242DF82FDE2_1_105_c](https://github.com/user-attachments/assets/ce5b9e8c-a727-4de3-83ed-1e1587f66d00)
 
-### Board size and terminal position 
 
-This board wall replace the original Scantronic board, so it has the maximum dimensions that the original box can accommodate, board fixing holes in the correct positions, and the terminals in the same positions, so that the wires can be transferred across one-for-one without fear of being too short or erroneously identified. 
+# Circuit description 
 
-The only exception is that the original board had just 8 zones (CCL1-8), but I added two; I therefore added an extra 3-way terminal block for these two channels and GND in the same pattern as the original pairs, i.e. two CCL circuits to one GND. 
+### Board size and terminal position 
+
+This board was designed to replace the original Scantronic board, so it has the maximum dimensions that the original box can accommodate, board fixing holes in the corresponding positions, and terminals in the same positions as the original board, so that the wires could easily be transferred across one-for-one without fear of being too short or erroneously identified. 
+
+The only exception is that the original board had just 8 zones (CCL1-8), but I added two more, so there is an extra 3-way terminal block for channels CCL9, CCL10, and GND in the same pattern as the original pairs, i.e. two CCL circuits to one GND. 
 
 There are two unused I/O channels that could in principle be used for yet more inputs or outputs, but I needed neither and had no spare space on the board, so I left them unused.
 
 
-### Power
+### Power supply
 
 The AC input (top left) is from the original 19V transformer in the Scantronic control box. This is rectified with a 2A full bridge rectifier without smoothing. I measured 25V RMS. The exact voltage here is unimportant as the regulators will accept up to 40V. The regulators include sufficient smoothing. 
 
@@ -33,10 +35,11 @@ Note that the 5V supply is not connected to the FTDI board because that is power
 
 I indicate the 12V circuits with red (Vcc) and black (GND), the 5V circuit with pink (Vcc) and blue (GND) for clarity. However, while the grounds could be kept separate, they are actually connected together in my case because the regulator input and output grounds are connected together. 
 
-### WT32-ETH01 ESP32 processor and Ethernet interface board 
-Because the processor and Ethernet interface are on one board, wiring is minimal. There are very few spare I/O ports, but the use of the I/O expander for all I/O means that only two are needed, for the I2C connection to the expander. 
+### Processor board
+
+The WT32-ETH01 processor board has both an ESP32 processor and an Ethernet interface module. There are very few spare I/O ports, but the use of the I/O expander for all I/O means that only two are needed, for the I2C connection to the expander. 
 Other than that, the board only requires power and the connections to the FTDI board and buttons (see below). 
-Thus, the pins used are
+Thus, the pins used are:
 
 
 | Pin label | Function                  | Connected to            |
@@ -53,7 +56,8 @@ Thus, the pins used are
 That's all! 
     
 
-### FTDI board, BOOT and RST buttons 
+### FTDI board, with BOOT and RST buttons 
+
 This is optional, but the WT32-ETH01 does not have an on-board serial interface and I wanted to be sure to be able to reprogram the board _in situ_ if necessary. I therefore added this board and the BOT and RST buttons. Thus, a computer can be plugged into the FTDI board using a mini USB cable and the unit programmed with the help of RST and BOOT. 
 
 Connections are as in the table above, plus GND. 
@@ -62,7 +66,7 @@ Vcc can be used to provide power to the processor, but I do not use it because i
 
 Note that the FTDI board voltage jumper must in any case be set to 3V3, not 5V, so that it provides the correct signal level to the ESP32 processor. 
 
-### I/O expander (multiplexer) board. 
+### I/O expander (multiplexer) board
 
 The end header is connects GND, 5V Vcc, SDA and SCL. SDA and SCL are connected to the processor boards as listed above.   
   
@@ -93,6 +97,7 @@ Note that the board labels for PBx are physically in the reverse order of PAx.
 
 
 ### Relay board 
+
 The relay board header has Vcc 5V, IN1, IN2 and GND. IN1 and IN2 are connected to OUT1 and OUT2 on the I/O mulitiplxer. 
 The relay board output terminals are connected with the commons to ground and the normally open (NO) connections to the OUT1 and OUT2 terminals for external devices (protected by flyback diodes). The external devices are connected between the AUX 12V+ terminals and the outputs, so pulling the output to ground turns the device on. 
    
