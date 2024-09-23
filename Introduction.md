@@ -1,5 +1,3 @@
-*** Work in progress ***
-
 This project was for a family member, whom I shall call 'the client', who does not live close to me, so opportunities to survey, measure etc. were limited compared with doing a project in my own home. The challenge was to re-use the existing hardwired alarm sensors, but connect them to Home Assistant, where they will be integrated into Alarmo, along with a number of wireless sensors. 
 
 I came up with several different designs, mostly viable but with various pros and cons. _If you want a quick read go straight to the Summary of Solution Pros and Cons_    
